@@ -1,0 +1,46 @@
+{
+  "name": "company-claude-plugin",
+  "description": "사내 Claude Code 플러그인 — 온보딩 + Jira/Confluence(Data Center) 연동",
+  "version": "0.1.0",
+  "author": {
+    "name": "TODO: 팀 이름"
+  },
+  "userConfig": {
+    "jira_url": {
+      "type": "string",
+      "title": "사내 Jira 주소",
+      "description": "예: https://jira.사내도메인.com (끝에 / 없이)",
+      "required": true
+    },
+    "jira_pat": {
+      "type": "string",
+      "title": "Jira Personal Access Token",
+      "description": "Jira 프로필 아이콘 → Personal Access Tokens → Create token",
+      "sensitive": true
+    },
+    "confluence_url": {
+      "type": "string",
+      "title": "사내 Confluence 주소",
+      "description": "예: https://confluence.사내도메인.com — 안 쓰면 비워두세요"
+    },
+    "confluence_pat": {
+      "type": "string",
+      "title": "Confluence Personal Access Token",
+      "description": "Confluence 프로필 → Personal Access Tokens. 안 쓰면 비워두세요",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "atlassian": {
+      "command": "mcp-atlassian",
+      "env": {
+        "JIRA_URL": "${user_config.jira_url}",
+        "JIRA_PERSONAL_TOKEN": "${user_config.jira_pat}",
+        "CONFLUENCE_URL": "${user_config.confluence_url}",
+        "CONFLUENCE_PERSONAL_TOKEN": "${user_config.confluence_pat}",
+        "READ_ONLY_MODE": "true"
+      }
+    }
+  },
+  "skills": "./skills/"
+}

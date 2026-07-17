@@ -1,0 +1,26 @@
+사내 Claude Code 플러그인
+
+이 제품에는 아래 프로젝트에서 파생된 저작물이 포함되어 있습니다.
+
+-------------------------------------------------------------------------------
+
+Atlassian MCP Server
+https://github.com/atlassian/atlassian-mcp-server
+Copyright Atlassian Pty Ltd
+Licensed under the Apache License, Version 2.0
+
+skills/ 하위의 다음 스킬은 위 프로젝트의 저작물을 수정하여 사용합니다:
+
+  (이식한 스킬 이름을 여기에 추가할 것. 예:)
+  - skills/search-company-knowledge/   원본에서 수정됨
+
+수정 내용:
+  Atlassian Cloud 전용 MCP 툴 호출을 Jira/Confluence Data Center용으로 변경.
+  - 툴 이름을 sooperset/mcp-atlassian 기준으로 치환
+    (예: searchJiraIssuesUsingJql -> jira_search)
+  - cloudId 조회 단계 및 cloudId 파라미터 제거
+    (Data Center에는 cloudId 개념이 존재하지 않음)
+
+-------------------------------------------------------------------------------
+
+skills/onboarding/ 은 본 저작물의 자체 제작물이며 위 프로젝트에서 파생되지 않았습니다.

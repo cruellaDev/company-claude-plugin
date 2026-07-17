@@ -1,0 +1,13 @@
+# 사내 값이 실수로 들어가는 걸 막는다
+.env
+.env.*
+*.pat
+*credentials*
+.claude/settings.local.json
+
+# 폐쇄망 반입용 휠 (용량이 크다, 커밋하지 말 것)
+wheels/
+*.whl
+
+# OS
+.DS_Store
