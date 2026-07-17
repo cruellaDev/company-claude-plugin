@@ -1,5 +1,5 @@
 ---
-description: "오늘 뭐하지", "이제 뭐하지" 싶을 때. 하다 만 것과 걸려 있는 것을 짚어드립니다
+description: "오늘 뭐하지" 싶을 때. 하다 만 것을 짚어드립니다
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.
