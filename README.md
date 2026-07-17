@@ -105,7 +105,7 @@ Atlassian 공식 스킬은 툴 이름만 바꿔 재사용한다.
 
 - [ ] `marketplace.json` / `plugin.json`의 `name`·`author` 실제 값으로
 - [ ] `userConfig` 문법이 사내 Claude Code 버전에서 되는지 확인 (안 되면 수동 설정 폴백)
-- [ ] Atlassian 공식 스킬 이식 (`DC-PORTING.md` 참고) — **실제로 쓸 것만**
+- [ ] Atlassian 공식 스킬 가져오기 — 포크(`cruellaDev/atlassian-mcp-server`, `dc-port` 브랜치)에 이식 완료됨. **실제로 쓸 것만**
 - [ ] 팀에 줄 외부 플러그인 선정 + sha 고정
 - [ ] 온보딩 스킬의 사내 값 채우기 (사내 레포에서만)
 - [ ] 사내 레포로 이전

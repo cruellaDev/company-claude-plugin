@@ -23,7 +23,7 @@ Claude Code  ──stdio──▶  mcp-atlassian  ──사내 HTTPS──▶  J
 - 통신 상대는 **사내 Jira/Confluence뿐**이다.
 - 인증은 **개인 PAT**(Personal Access Token)로 한다. 내 권한 그대로 동작한다 — 내가 못 보는 건 Claude도 못 본다.
 
-> **왜 공식 Atlassian 플러그인을 안 쓰나:** 공식은 Atlassian **Cloud 전용**이다. Data Center는 지원하지 않고, 계획도 없다. 자세한 근거는 `DC-PORTING.md` 섹션 5.
+> **왜 공식 Atlassian 플러그인을 안 쓰나:** 공식은 Atlassian **Cloud 전용**이다. Data Center는 지원하지 않고, 계획도 없다. 자세한 근거는 포크 레포(`cruellaDev/atlassian-mcp-server`, `dc-port` 브랜치)의 `HANDOVER.md` 섹션 2.
 
 ---
 
@@ -380,7 +380,7 @@ SSL 오류가 **실제로 났을 때만** 추가하라:
 ├── .claude-plugin/
 │   └── plugin.json      ← 위 내용 (userConfig + mcpServers + skills)
 ├── skills/
-│   ├── (DC-PORTING.md 따라 이식한 공식 스킬들)
+│   ├── (포크 dc-port 브랜치에서 가져온 이식본)
 │   └── onboarding/
 │       └── SKILL.md     ← 팀 온보딩용 자체 스킬
 ```
@@ -498,6 +498,6 @@ git diff --cached | grep -iE "PAT|token|password|jira\.|confluence\.|artifactory
 
 설치가 끝났으면 공식 Atlassian 스킬을 이 서버에 맞게 **이식**한다 (툴 이름 치환 + cloudId 단계 제거).
 
-> ⚠️ 그 방법을 적은 `DC-PORTING.md`는 **이 레포에 아직 없다.**
-> `cruellaDev/atlassian-mcp-server` 레포의 `docs/dc-skill-porting` 브랜치에 있다.
-> 이식 작업은 이 레포의 `plugins/atlassian-dc/skills/` 에서 하게 되므로, 그 문서를 여기로 가져오는 게 맞다.
+> ⚠️ 이식은 **이미 완료돼 있다** — 포크 쪽 `skills/`.
+> `cruellaDev/atlassian-mcp-server` 레포의 `dc-port` 브랜치에 있다 (`HANDOVER.md`).
+> 그 스킬을 여기 `plugins/atlassian-dc/skills/` 로 가져오면 된다.
