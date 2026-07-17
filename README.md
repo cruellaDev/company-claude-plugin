@@ -1,54 +1,112 @@
-# 사내 Claude Code 플러그인
+# 사내 Claude Code 마켓플레이스
 
-팀원이 Claude Code로 사내 Jira/Confluence(Data Center)를 쓰게 해주는 플러그인.
-Claude Code가 처음인 사람을 위한 온보딩 스킬을 포함한다.
+팀이 쓸 Claude Code 플러그인을 한곳에 모아 배포한다.
+자체 제작 플러그인과 **검증된 외부 플러그인**을 함께 큐레이션한다.
 
 > ⚠️ **이 레포는 작업용 초안이다.** 실제 배포는 사내(enterprise) 레포에서 한다.
 > 사내 값(URL·프로젝트 키·채널명 등)은 **여기 커밋하지 말고 사내 레포에서 채운다.**
 
 ---
 
-## 뭐가 들어있나
+## 구조
 
 ```
-.claude-plugin/plugin.json    설치 시 팀원에게 PAT를 묻고, MCP 서버를 붙이고, 스킬을 등록
-skills/onboarding/            Claude Code가 처음인 팀원을 1:1로 안내
-docs/INSTALL.md               폐쇄망에서 mcp-atlassian 설치하는 법
+.claude-plugin/marketplace.json   ← 어떤 플러그인을 팀에 줄지 목록
+plugins/
+├── onboarding/                   Claude Code가 처음인 팀원 안내 (자체)
+└── atlassian-dc/                 Jira/Confluence DC 연동 (자체, 임시 우회)
+docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
 ```
 
-## 왜 이런 게 필요한가
+**두 플러그인을 일부러 분리했다.** 온보딩은 팀 문화라 계속 손보고, `atlassian-dc`는 공식이 DC를 지원하면 **통째로 버릴 것**이다. 뭉쳐두면 그때 온보딩까지 딸려 나간다.
 
-Atlassian 공식 MCP 서버는 **Cloud 전용**이다. Data Center는 지원하지 않고 로드맵 약속도 없다
-(공식 답변: `atlassian/atlassian-mcp-server` issue #16, 2026-06-26).
+## 팀원은 뭘 하면 되나
 
-그래서 서드파티 [`sooperset/mcp-atlassian`](https://github.com/sooperset/mcp-atlassian)을 PAT로 붙이고,
-Atlassian 공식 스킬은 툴 이름만 바꿔 재사용한다.
+**아무것도 몰라도 된다.** 프로젝트 `.claude/settings.json`에 이걸 넣어두면 자동으로 깔린다:
 
-## 설치 순서
+```json
+{
+  "extraKnownMarketplaces": {
+    "company-plugins": {
+      "source": { "source": "github", "repo": "사내조직/레포이름" }
+    }
+  },
+  "enabledPlugins": {
+    "onboarding@company-plugins": true,
+    "atlassian-dc@company-plugins": true
+  }
+}
+```
 
-**팀원은 1번을 먼저 거쳐야 한다.** 플러그인이 mcp-atlassian을 설치해주지는 않는다.
+팀원이 그 폴더를 신뢰하면 Claude Code가 설치를 제안하고 켠다.
+그 다음 Claude에게 **"처음이야"** 라고 하면 온보딩이 시작된다.
 
-1. **`docs/INSTALL.md`** — mcp-atlassian 설치 (폐쇄망이면 휠 반입 필요)
-2. 플러그인 설치 → Claude가 Jira 주소와 PAT를 물어본다
-3. Claude에게 `/onboarding` 또는 "처음이야" 라고 말하면 안내 시작
+> ⚠️ `atlassian-dc`는 `mcp-atlassian`이 미리 설치돼 있어야 동작한다.
+> 플러그인이 설치까지 해주지는 않는다. **`docs/INSTALL.md`를 먼저 거쳐야 한다.**
+
+수동으로 하려면:
+```
+/plugin marketplace add 사내조직/레포이름
+/plugin install onboarding@company-plugins
+```
+
+## 외부 플러그인 큐레이션 — 여기가 핵심
+
+외부 플러그인을 팀에 주려면 `marketplace.json`에 추가한다. **`sha`로 커밋을 고정하라:**
+
+```json
+{
+  "name": "외부플러그인이름",
+  "source": {
+    "source": "github",
+    "repo": "owner/repo",
+    "ref": "v2.1.0",
+    "sha": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"
+  },
+  "description": "왜 이걸 승인했는지 한 줄"
+}
+```
+
+**`sha`를 박는 이유:** 안 박으면 외부 레포가 바뀔 때 팀 전체에 조용히 반영된다.
+누가 뭘 밀어넣었는지 모른 채 사내 코드에 닿는다. **검증한 커밋만 고정해라.**
+업데이트는 sha를 바꾸는 커밋으로만 — 그게 곧 승인 기록이 된다.
+
+지원하는 source 종류:
+
+| 위치 | 문법 |
+|---|---|
+| 이 레포 안 | `"source": "./plugins/이름"` |
+| GitHub | `{ "source": "github", "repo": "owner/repo" }` |
+| 사내 Git (GitLab/Bitbucket) | `{ "source": "url", "url": "https://gitlab.사내/team/p.git" }` |
+| 모노레포 하위 폴더 | `{ "source": "git-subdir", "url": "owner/repo", "path": "tools/plugin" }` |
+| npm | `{ "source": "npm", "package": "@acme/plugin", "version": "^2.0.0" }` |
 
 ## PAT는 어디에 저장되나
 
-`plugin.json`의 `userConfig`에 `"sensitive": true`로 선언되어 있다.
-→ macOS 키체인 또는 `~/.claude/.credentials.json`에 저장된다. **레포에는 들어가지 않는다.**
-
+`plugins/atlassian-dc/.claude-plugin/plugin.json`의 `userConfig`에 `"sensitive": true`로 선언되어 있다.
+→ macOS 키체인 또는 `~/.claude/.credentials.json`. **레포에는 안 들어간다.**
 팀원은 JSON을 직접 편집할 필요가 없다.
 
 ## 처음엔 읽기 전용
 
-`plugin.json`에 `READ_ONLY_MODE: "true"`가 켜져 있다. 조회만 되고 티켓 생성·수정은 차단된다.
+`atlassian-dc`에 `READ_ONLY_MODE: "true"`가 켜져 있다. 조회만 되고 티켓 생성·수정은 막힌다.
 팀이 익숙해진 뒤 그 줄을 지워라.
+
+## 왜 atlassian-dc를 직접 만들었나
+
+Atlassian 공식 MCP 서버는 **Cloud 전용**이다. Data Center는 지원하지 않고 로드맵 약속도 없다
+(공식 답변: `atlassian/atlassian-mcp-server` issue #16, 2026-06-26).
+공식 레포엔 서버 코드가 없어서 포크해도 고칠 게 없다.
+
+그래서 [`sooperset/mcp-atlassian`](https://github.com/sooperset/mcp-atlassian)을 PAT로 붙이고,
+Atlassian 공식 스킬은 툴 이름만 바꿔 재사용한다.
 
 ## 할 일
 
-- [ ] `plugin.json`의 `name` / `author` 를 실제 값으로
-- [ ] `userConfig` 문법이 사내 Claude Code 버전에서 동작하는지 확인 (안 되면 수동 설정으로 폴백)
+- [ ] `marketplace.json` / `plugin.json`의 `name`·`author` 실제 값으로
+- [ ] `userConfig` 문법이 사내 Claude Code 버전에서 되는지 확인 (안 되면 수동 설정 폴백)
 - [ ] Atlassian 공식 스킬 이식 (`DC-PORTING.md` 참고) — **실제로 쓸 것만**
+- [ ] 팀에 줄 외부 플러그인 선정 + sha 고정
 - [ ] 온보딩 스킬의 사내 값 채우기 (사내 레포에서만)
 - [ ] 사내 레포로 이전
 

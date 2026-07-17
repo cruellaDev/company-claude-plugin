@@ -1,0 +1,9 @@
+{
+  "name": "onboarding",
+  "description": "Claude Code가 처음인 사내 구성원을 1:1로 안내한다",
+  "version": "0.1.0",
+  "author": {
+    "name": "TODO: 팀 이름"
+  },
+  "skills": "./skills/"
+}

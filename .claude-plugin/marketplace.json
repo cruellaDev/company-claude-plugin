@@ -1,19 +1,21 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "company-plugins",
-  "description": "사내 Claude Code 플러그인 마켓플레이스",
+  "description": "사내 Claude Code 마켓플레이스 — 자체 제작 + 검증된 외부 플러그인",
   "owner": {
     "name": "TODO: 팀 이름"
   },
   "plugins": [
     {
-      "name": "company-claude-plugin",
-      "description": "사내 Claude Code 온보딩 + Jira/Confluence(Data Center) 연동",
-      "version": "0.1.0",
-      "author": {
-        "name": "TODO: 팀 이름"
-      },
-      "source": "./",
+      "name": "onboarding",
+      "source": "./plugins/onboarding",
+      "description": "Claude Code가 처음인 팀원을 1:1로 안내",
+      "category": "productivity"
+    },
+    {
+      "name": "atlassian-dc",
+      "source": "./plugins/atlassian-dc",
+      "description": "사내 Jira/Confluence(Data Center) 연동. 공식 플러그인이 Cloud 전용이라 만든 우회",
       "category": "productivity"
     }
   ]
