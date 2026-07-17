@@ -1,6 +1,6 @@
 {
   "name": "bluebull",
-  "description": "팀의 자비스. 기능 하나를 요구사항 분석부터 커밋까지 물어보며 함께 진행한다 (/bluebull:track), 맡은 프로젝트를 브리핑한다 (/bluebull:warmup)",
+  "description": "팀의 자비스. 묻지 않고 끝까지 간다 (/bluebull:race), 단계를 골라 진행한다 (/bluebull:track), 맡은 프로젝트를 브리핑한다 (/bluebull:warmup)",
   "version": "0.1.0",
   "author": {
     "name": "TODO: 팀 이름"

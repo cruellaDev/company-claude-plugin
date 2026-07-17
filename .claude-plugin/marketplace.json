@@ -21,7 +21,7 @@
     {
       "name": "bluebull",
       "source": "./plugins/bluebull",
-      "description": "팀의 자비스. 기능 하나를 요구사항 분석부터 커밋까지 물어보며 함께 진행한다",
+      "description": "팀의 자비스. 개발 프로세스를 함께 진행한다 — /bluebull:race(퀵), /bluebull:track(단계 선택), /bluebull:warmup(프로젝트 브리핑)",
       "category": "productivity"
     }
   ]
