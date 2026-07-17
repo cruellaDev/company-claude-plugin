@@ -1,5 +1,5 @@
 ---
-description: 맡은 프로젝트가 무엇이고 어디까지 했는지 짧게 브리핑한다
+description: "이 프로젝트 뭐였더라" 싶을 때. 뭐하는 프로젝트인지, 어디까지 하셨는지 짧게 알려드립니다
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

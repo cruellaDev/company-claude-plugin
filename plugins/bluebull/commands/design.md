@@ -1,5 +1,6 @@
 ---
-description: 설계 — 어떻게 만들지 개발자와 주고받으며 정하고 문서로 남긴다
+description: 설계만 따로 — 어떻게 만들지 함께 정하고 문서로 남깁니다
+argument-hint: "티켓 번호 — 안 쓰시면 물어봅니다"
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

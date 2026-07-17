@@ -1,5 +1,6 @@
 ---
-description: 요구사항 분석 — 무엇을 만들어야 하는지 개발자와 함께 정리한다
+description: 요구사항 정리만 따로 — 무엇을 만들지 함께 정합니다
+argument-hint: "티켓 번호 또는 하실 일"
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

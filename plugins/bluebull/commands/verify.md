@@ -1,5 +1,6 @@
 ---
-description: 검증 — 코드 리뷰와 설계 문서 대조 중 무엇을 할지 여쭙고 검증한다
+description: 검증만 따로 — 설계대로 됐는지 제3자 시선으로 확인합니다
+argument-hint: "티켓 번호 — 안 쓰시면 물어봅니다"
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

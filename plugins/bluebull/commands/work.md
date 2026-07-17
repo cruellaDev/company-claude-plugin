@@ -1,5 +1,6 @@
 ---
-description: 구현 — 테스트를 먼저 쓸지 여쭙고 설계대로 만든다
+description: 구현만 따로 — 설계 문서를 읽고 만듭니다
+argument-hint: "티켓 번호 — 안 쓰시면 물어봅니다"
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

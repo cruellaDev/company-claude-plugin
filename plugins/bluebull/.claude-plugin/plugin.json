@@ -5,5 +5,6 @@
   "author": {
     "name": "TODO: 팀 이름"
   },
+  "skills": "./skills/",
   "commands": "./commands/"
 }

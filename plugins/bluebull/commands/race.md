@@ -1,6 +1,6 @@
 ---
-description: 퀵모드 — 묻지 않고 판단해서 끝까지 간다. 설계 문서 하나만 남긴다
-argument-hint: "[티켓 번호 또는 무엇을 할지]"
+description: 퀵모드입니다. 하실 일만 말씀하시면 묻지 않고 알아서 끝까지 갑니다 — 평소엔 이걸 쓰세요
+argument-hint: "티켓 번호(PROJ-123) 또는 하실 일"
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

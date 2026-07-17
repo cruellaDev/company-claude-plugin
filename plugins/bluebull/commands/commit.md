@@ -1,5 +1,5 @@
 ---
-description: 커밋 — 함께 돌아본 뒤 커밋한다. bluebull에 대한 아쉬움은 이슈로 남긴다
+description: 커밋만 따로 — 함께 돌아본 뒤 커밋합니다
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다.

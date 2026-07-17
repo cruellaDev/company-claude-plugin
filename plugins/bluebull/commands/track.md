@@ -1,5 +1,6 @@
 ---
-description: 기능 하나를 요구사항 분석부터 커밋까지 물어보며 함께 진행한다
+description: 단계를 직접 고르며 진행합니다. 처음 써보시거나 어디까지 할지 정하고 싶으실 때 쓰세요
+argument-hint: "티켓 번호(PROJ-123) 또는 하실 일 — 안 쓰셔도 됩니다"
 ---
 
 먼저 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`를 읽고 그 규칙을 지킨다. 특히 경어체와 프롬프트 예산(6개).
