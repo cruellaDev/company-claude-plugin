@@ -46,7 +46,7 @@ description: bluebull과 사내 플러그인으로 무엇을 할 수 있는지 �
 
 여기서 가르치지 않는다. 두 줄만 붙인다.
 
-> 처음이시면 `/onboarding` — 1:1로 안내해 드립니다.
+> 처음이시면 `/bluebull:onboarding` — 1:1로 안내해 드립니다.
 > Claude Code 자체 기능은 `/help`에 있습니다.
 
-**Claude Code 기본 기능을 여기에 적지 않는다.** `/help`가 이미 하고 `/onboarding`이 가르친다. 두 벌로 적으면 갈라지고, 갈라지면 어느 쪽이 맞는지 아무도 모른다.
+**Claude Code 기본 기능을 여기에 적지 않는다.** `/help`가 이미 하고 `onboarding`이 가르친다. 두 벌로 적으면 갈라지고, 갈라지면 어느 쪽이 맞는지 아무도 모른다.

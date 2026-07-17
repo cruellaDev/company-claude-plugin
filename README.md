@@ -13,13 +13,18 @@
 ```
 .claude-plugin/marketplace.json   ← 어떤 플러그인을 팀에 줄지 목록
 plugins/
-├── onboarding/                   Claude Code가 처음인 팀원 안내 (자체)
-├── atlassian-dc/                 Jira/Confluence DC 연동 (자체, 임시 우회)
-└── bluebull/                     팀의 자비스 — 개발 프로세스 동행 (자체)
+├── bluebull/                     팀의 자비스 — 일하기 위한 모든 것 (자체)
+│   ├── onboarding                  처음 쓸 때 / 업데이트됐을 때 (스킬+커맨드)
+│   ├── cheatsheet                  뭐가 있는지 한 장 (스킬+커맨드)
+│   ├── race / track                개발 프로세스
+│   └── warmup                      맡은 프로젝트 브리핑
+└── atlassian-dc/                 Jira/Confluence DC 연동 (자체, 임시 우회)
 docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
 ```
 
-**플러그인을 일부러 분리했다.** 온보딩은 팀 문화라 계속 손보고, `bluebull`은 계속 자랄 것이고, `atlassian-dc`는 공식이 DC를 지원하면 **통째로 버릴 것**이다. 뭉쳐두면 그때 나머지까지 딸려 나간다.
+**`bluebull`이 우산이고, 일하기 위한 것은 전부 그 안에 있다.** 온보딩도 예외가 아니다 — bluebull을 쓸 환경을 갖추는 과정이 곧 온보딩이기 때문이다. 자비스는 슈트 입는 법도 알려준다.
+
+**`atlassian-dc`만 일부러 밖에 뒀다.** 공식 플러그인이 DC를 지원하면 **통째로 버릴 것**이다. 뭉쳐두면 그때 bluebull까지 딸려 나간다.
 
 ## 팀원은 뭘 하면 되나
 
@@ -33,17 +38,18 @@ docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
     }
   },
   "enabledPlugins": {
-    "onboarding@company-plugins": true,
-    "atlassian-dc@company-plugins": true,
-    "bluebull@company-plugins": true
+    "bluebull@company-plugins": true,
+    "atlassian-dc@company-plugins": true
   }
 }
 ```
 
 팀원이 그 폴더를 신뢰하면 Claude Code가 설치를 제안하고 켠다.
-그 다음 **`/onboarding`** 을 치면 안내가 시작된다.
+그 다음 **`/bluebull:onboarding`** 을 치면 안내가 시작된다.
 
-> ⚠️ **팀 공지에 `/onboarding` 한 줄이 반드시 들어가야 한다.** 신입은 뭘 쳐야 할지 모른다 — 그게 이 스킬이 푸는 문제인데, 정작 스킬을 부르는 법을 모르면 순환이다.
+> ⚠️ **팀 공지에 `/bluebull:onboarding` 한 줄이 반드시 들어가야 한다.** 신입은 뭘 쳐야 할지 모른다 — 그게 이 스킬이 푸는 문제인데, 정작 스킬을 부르는 법을 모르면 순환이다.
+>
+> 스킬이라 **"처음이야"라고 자연어로 말해도 뜬다.** 같은 이유로 `cheatsheet`도 스킬이다 — "bluebull 뭐 할 수 있어?"로 열린다. 그래도 공지 한 줄이 제일 확실하다.
 
 > ⚠️ `atlassian-dc`는 `mcp-atlassian`이 미리 설치돼 있어야 동작한다.
 > 플러그인이 설치까지 해주지는 않는다. **`docs/INSTALL.md`를 먼저 거쳐야 한다.**
@@ -55,7 +61,7 @@ docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
 수동으로 하려면:
 ```
 /plugin marketplace add 사내조직/레포이름
-/plugin install onboarding@company-plugins
+/plugin install bluebull@company-plugins
 ```
 
 ## 외부 플러그인 큐레이션 — 여기가 핵심
