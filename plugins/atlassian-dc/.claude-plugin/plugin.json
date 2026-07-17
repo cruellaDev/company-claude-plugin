@@ -1,6 +1,6 @@
 {
-  "name": "company-claude-plugin",
-  "description": "사내 Claude Code 플러그인 — 온보딩 + Jira/Confluence(Data Center) 연동",
+  "name": "atlassian-dc",
+  "description": "사내 Jira/Confluence(Data Center) 연동. 공식 플러그인이 Cloud 전용이라 만든 우회",
   "version": "0.1.0",
   "author": {
     "name": "TODO: 팀 이름"

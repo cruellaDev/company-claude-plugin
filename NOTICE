@@ -9,10 +9,14 @@ https://github.com/atlassian/atlassian-mcp-server
 Copyright Atlassian Pty Ltd
 Licensed under the Apache License, Version 2.0
 
-skills/ 하위의 다음 스킬은 위 프로젝트의 저작물을 수정하여 사용합니다:
+다음 스킬은 위 프로젝트의 저작물을 수정하여 사용합니다:
 
-  (이식한 스킬 이름을 여기에 추가할 것. 예:)
-  - skills/search-company-knowledge/   원본에서 수정됨
+  - plugins/atlassian-dc/skills/search-company-knowledge/   원본에서 수정됨
+
+  (스킬을 추가로 가져오면 여기에 적을 것. 이식본은
+   github.com/cruellaDev/atlassian-mcp-server 의 dc-port 브랜치 skills/ 에 있다:
+   triage-issue, generate-status-report, capture-tasks-from-meeting-notes,
+   spec-to-backlog, jira-sprint-dashboard-canvas)
 
 수정 내용:
   Atlassian Cloud 전용 MCP 툴 호출을 Jira/Confluence Data Center용으로 변경.

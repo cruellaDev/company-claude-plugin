@@ -189,11 +189,11 @@ Java/Kotlin 대형 코드베이스에서 차이가 크다. **런타임 네트워
 
 사내 Artifactory가 PyPI/npm/Maven 리모트를 프록시한다는 게 확인됐다.
 
-**`docs/INSTALL.md`의 휠 반입 절차(섹션 2-C)가 불필요하다.** 다음으로 바뀐다:
+**`docs/INSTALL.md`는 이 방식으로 이미 다시 썼다** — Artifactory 경유가 섹션 2의 주 경로이고,
+휠 반입은 섹션 2-C 폴백으로 내려갔다.
 
 ```bash
-pip install --index-url https://<사내artifactory>/api/pypi/<pypi-remote>/simple mcp-atlassian
+pipx install --index-url https://<artifactory호스트>/artifactory/api/pypi/<repo>/simple mcp-atlassian
 ```
 
-`typescript-language-server`(npm)도 같은 경로로 풀린다.
-**해당 문서를 이 방식으로 다시 써야 한다.** (아직 안 했음)
+`typescript-language-server`(npm)도 같은 경로로 풀린다 — LSP 3종 조달이 여기서 해결된다.
