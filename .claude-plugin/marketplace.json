@@ -17,6 +17,12 @@
       "source": "./plugins/atlassian-dc",
       "description": "사내 Jira/Confluence(Data Center) 연동. 공식 플러그인이 Cloud 전용이라 만든 우회",
       "category": "productivity"
+    },
+    {
+      "name": "bluebull",
+      "source": "./plugins/bluebull",
+      "description": "팀의 자비스. 기능 하나를 요구사항 분석부터 커밋까지 물어보며 함께 진행한다",
+      "category": "productivity"
     }
   ]
 }

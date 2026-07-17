@@ -14,11 +14,12 @@
 .claude-plugin/marketplace.json   ← 어떤 플러그인을 팀에 줄지 목록
 plugins/
 ├── onboarding/                   Claude Code가 처음인 팀원 안내 (자체)
-└── atlassian-dc/                 Jira/Confluence DC 연동 (자체, 임시 우회)
+├── atlassian-dc/                 Jira/Confluence DC 연동 (자체, 임시 우회)
+└── bluebull/                     팀의 자비스 — 개발 프로세스 동행 (자체)
 docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
 ```
 
-**두 플러그인을 일부러 분리했다.** 온보딩은 팀 문화라 계속 손보고, `atlassian-dc`는 공식이 DC를 지원하면 **통째로 버릴 것**이다. 뭉쳐두면 그때 온보딩까지 딸려 나간다.
+**플러그인을 일부러 분리했다.** 온보딩은 팀 문화라 계속 손보고, `bluebull`은 계속 자랄 것이고, `atlassian-dc`는 공식이 DC를 지원하면 **통째로 버릴 것**이다. 뭉쳐두면 그때 나머지까지 딸려 나간다.
 
 ## 팀원은 뭘 하면 되나
 
@@ -33,7 +34,8 @@ docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
   },
   "enabledPlugins": {
     "onboarding@company-plugins": true,
-    "atlassian-dc@company-plugins": true
+    "atlassian-dc@company-plugins": true,
+    "bluebull@company-plugins": true
   }
 }
 ```
@@ -45,6 +47,10 @@ docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
 
 > ⚠️ `atlassian-dc`는 `mcp-atlassian`이 미리 설치돼 있어야 동작한다.
 > 플러그인이 설치까지 해주지는 않는다. **`docs/INSTALL.md`를 먼저 거쳐야 한다.**
+
+> ⚠️ `bluebull`은 **아직 껍데기다.** 사용자 인터랙션만 있고 사내 값이 안 채워져 있다.
+> `plugins/bluebull/CONVENTIONS.md`의 "사내 값" 표를 사내 레포에서 먼저 채워야 한다.
+> 설계 근거는 `docs/superpowers/specs/2026-07-17-bluebull-design.md`에 있다.
 
 수동으로 하려면:
 ```
