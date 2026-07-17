@@ -1,7 +1,7 @@
 ---
 name: cheatsheet
 description: 뭘 할 수 있는지 한 장으로 보여드립니다
-when_to_use: "\"bluebull이 뭐야\", \"무슨 커맨드 있어\", \"뭐 할 수 있어\", \"어떻게 쓰는 거야\", \"커맨드 목록\", \"치트시트\" 같은 물음에 쓴다. 팀원 대부분이 Claude Code를 처음 쓰므로, 무엇을 칠지 모르는 상태에서 자연어로 물어도 이 스킬이 떠야 한다. 처음이라 안내가 필요한 경우라면 onboarding 스킬로 보낸다 — 이 스킬은 보여주기만 한다."
+when_to_use: "\"bluebull이 뭐야\", \"무슨 커맨드 있어\", \"뭐 할 수 있어\", \"어떻게 쓰는 거야\", \"커맨드 목록\", \"치트시트\" 같은 물음에 쓴다. 팀원 대부분이 Claude Code를 처음 쓰므로, 무엇을 칠지 모르는 상태에서 자연어로 물어도 이 스킬이 떠야 한다. 처음이라 안내가 필요한 경우라면 /bluebull:onboarding 으로 보낸다 — 이 스킬은 보여주기만 한다."
 ---
 
 # cheatsheet
@@ -22,7 +22,7 @@ when_to_use: "\"bluebull이 뭐야\", \"무슨 커맨드 있어\", \"뭐 할 수
 | **커맨드** | 각 플러그인의 `commands/*.md` frontmatter — `description`, `argument-hint` |
 | **스킬** | 각 플러그인의 `skills/*/SKILL.md` frontmatter — `description` |
 
-**스킬도 반드시 읽는다.** 스킬은 커맨드와 똑같이 `/플러그인:이름`으로 불린다. `commands/`만 읽으면 `onboarding`도 `cheatsheet`(이 파일 자신)도 목록에서 빠지고, `atlassian-dc`처럼 스킬만 있는 플러그인은 통째로 사라진다.
+**커맨드와 스킬을 둘 다 읽는다.** 스킬도 커맨드와 똑같이 `/플러그인:이름`으로 불린다. `commands/`만 읽으면 `cheatsheet`(이 파일 자신)이 빠지고, `atlassian-dc`처럼 스킬만 있는 플러그인은 통째로 사라진다. `skills/`만 읽으면 `onboarding`과 개발 프로세스 커맨드가 전부 빠진다. **한 플러그인 안에 둘이 섞여 있을 수 있으니 양쪽을 다 훑는다.**
 
 `marketplace.json`을 못 찾으면(사내 레포가 아닌 곳에서 호출됐으면) **bluebull 것만 그리고, 나머지는 찾지 못했다고 말씀드린다.** 기억나는 대로 지어내지 않는다.
 
