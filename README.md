@@ -14,10 +14,12 @@
 .claude-plugin/marketplace.json   ← 어떤 플러그인을 팀에 줄지 목록
 plugins/
 ├── bluebull/                     팀의 자비스 — 일하기 위한 모든 것 (자체)
-│   ├── onboarding                  처음 쓸 때 / 업데이트됐을 때 (스킬+커맨드)
-│   ├── cheatsheet                  뭐가 있는지 한 장 (스킬+커맨드)
-│   ├── race / track                개발 프로세스
-│   └── warmup                      맡은 프로젝트 브리핑
+│   ├── onboarding (커맨드)         처음 쓸 때 / 업데이트됐을 때, 설치를 함께 걷는다
+│   ├── doctor (커맨드)             제대로 깔렸는지 진단, 없는 것만 보고
+│   ├── race / track (커맨드)       개발 프로세스
+│   ├── req·design·work·verify·commit (커맨드)  단계별 단독 호출
+│   ├── cheatsheet (스킬)           "뭐 할 수 있어?"에 뜬다
+│   └── warmup (스킬)               "오늘 뭐하지"에 뜬다
 └── atlassian-dc/                 Jira/Confluence DC 연동 (자체, 임시 우회)
 docs/INSTALL.md                   폐쇄망에서 mcp-atlassian 설치
 ```
